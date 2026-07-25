@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Finance Pro 💰</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+<aside class="sidebar">
+
+
+<h1>💰 Finance Pro</h1>
+
+<p>
+Control financiero inteligente
+</p>
+
+
+<button onclick="mostrar('dashboard')">
+📊 Dashboard
+</button>
+
+
+<button onclick="mostrar('movimientos')">
+💳 Movimientos
+</button>
+
+
+<button onclick="mostrar('configuracion')">
+⚙ Configuración
+</button>
+
+
+<button onclick="modoOscuro()">
+🌙 Modo oscuro
+</button>
+
+
+</aside>
+
+
+
+
+
+<main>
+
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+
+<div class="hero">
+
+
+<div>
+
+<h1>
+Hola 👋
+</h1>
+
+
+<p>
+Tu centro de control financiero
+</p>
+
+
+</div>
+
+
+
+<div class="balance-box">
+
+
+<span>
+Balance actual
+</span>
+
+
+<h1 id="balance">
+$0
+</h1>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="cards">
+
+
+<div class="card income">
+
+<div class="icon">
+💵
+</div>
+
+<div>
+
+<p>
+Ingresos
+</p>
+
+<h2 id="totalIngresos">
+$0
+</h2>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="card expense">
+
+<div class="icon">
+💸
+</div>
+
+
+<div>
+
+<p>
+Gastos
+</p>
+
+<h2 id="totalGastos">
+$0
+</h2>
+
+</div>
+
+</div>
+
+
+
+
+
+
+<div class="card saving">
+
+<div class="icon">
+🎯
+</div>
+
+
+<div>
+
+<p>
+Disponible
+</p>
+
+<h2 id="ahorro">
+$0
+</h2>
+
+</div>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="grid">
+
+
+<div class="panel">
+
+
+<h3>
+📊 Gastos por categoría
+</h3>
+
+
+<canvas id="grafico"></canvas>
+
+
+</div>
+
+
+
+
+
+<div class="panel">
+
+
+<h3>
+📌 Estadísticas
+</h3>
+
+
+<div id="estadisticas">
+
+Sin datos
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="panel">
+
+
+<h3>
+🕒 Últimos movimientos
+</h3>
+
+
+<div id="ultimos">
+
+Sin movimientos
+
+</div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- MOVIMIENTOS -->
+
+
+<section id="movimientos" class="hidden">
+
+
+<h2>
+💳 Nuevo movimiento
+</h2>
+
+
+
+
+<div class="panel formulario">
+
+
+<select id="tipo">
+
+<option value="gasto">
+💸 Gasto
+</option>
+
+
+<option value="ingreso">
+💵 Ingreso
+</option>
+
+
+</select>
+
+
+
+
+
+<select id="categoria">
+
+
+<option>
+🍔 Comida
+</option>
+
+
+<option>
+🏠 Casa
+</option>
+
+
+<option>
+🚗 Transporte
+</option>
+
+
+<option>
+🏥 Salud
+</option>
+
+
+<option>
+🎮 Ocio
+</option>
+
+
+<option>
+📦 Otros
+</option>
+
+
+</select>
+
+
+
+
+
+
+<select id="pago">
+
+
+<option>
+💳 Tarjeta
+</option>
+
+
+<option>
+💵 Efectivo
+</option>
+
+
+<option>
+🏦 Transferencia
+</option>
+
+
+</select>
+
+
+
+
+
+
+
+<input 
+id="descripcion"
+placeholder="Descripción">
+
+
+
+
+
+<input
+id="monto"
+type="number"
+placeholder="Monto">
+
+
+
+
+
+
+<button onclick="guardar()">
+
+Guardar movimiento
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="panel">
+
+
+<h2>
+Historial
+</h2>
+
+
+<input
+id="buscar"
+placeholder="🔎 Buscar"
+onkeyup="tabla()">
+
+
+
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>Fecha</th>
+
+<th>Tipo</th>
+
+<th>Categoría</th>
+
+<th>Descripción</th>
+
+<th>Pago</th>
+
+<th>Monto</th>
+
+<th>Eliminar</th>
+
+
+</tr>
+
+</thead>
+
+
+<tbody id="tabla">
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- CONFIGURACION -->
+
+
+<section id="configuracion" class="hidden">
+
+
+<h2>
+⚙ Configuración
+</h2>
+
+
+
+
+<div class="panel">
+
+
+<h3>
+👤 Perfil
+</h3>
+
+
+
+<input
+id="nombreUsuario"
+placeholder="Tu nombre">
+
+
+
+<button onclick="guardarPerfil()">
+
+Guardar perfil
+
+</button>
+
+
+
+
+<hr>
+
+
+
+
+<h3>
+💰 Moneda
+
+</h3>
+
+
+
+<select id="moneda">
+
+
+<option value="$">
+💵 Dólar $
+</option>
+
+
+<option value="€">
+🇪🇺 Euro €
+</option>
+
+
+<option value="MX$">
+🇲🇽 Peso MX$
+</option>
+
+
+</select>
+
+
+
+<button onclick="guardarMoneda()">
+
+Guardar moneda
+
+</button>
+
+
+
+
+<hr>
+
+
+
+<h3>
+💾 Datos
+
+</h3>
+
+
+
+<button onclick="exportarDatos()">
+
+📥 Exportar respaldo
+
+</button>
+
+
+
+
+<button class="danger" onclick="borrarTodo()">
+
+🗑 Borrar datos
+
+</button>
+
+
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+</main>
+
+
+</div>
+
+
+
+
+
+<script src="js/app.js"></script>
+
+
+</body>
+
+</html>
